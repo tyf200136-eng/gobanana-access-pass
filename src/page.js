@@ -212,7 +212,7 @@ function renderDeck(){
   deck.innerHTML=`<div class="sheet" style="transform:rotate(-2.2deg) translateY(16px)"></div><div class="sheet" style="transform:rotate(1.6deg) translateY(8px);background:var(--f3)"></div>`+
   MODELS.map((m,i)=>`<article class="card" data-i="${i}" style="z-index:${MODELS.length-i+2}">
     <span class="tape">GoBanana Models</span>
-    <div class="in"><div class="ph">${sil(i)}<img src="${m.photo}" alt="${L(m.name[0],m.name[1])}" loading="lazy" onerror="this.remove()"></div>
+    <div class="in"><div class="ph"${m.pos?` style="--pos:${m.pos}"`:""}>${sil(i)}<img src="${m.photo}" alt="${L(m.name[0],m.name[1])}" loading="lazy" onerror="this.remove()"></div>
       <div class="info"><span class="ttl">MODEL PASS</span>${SEAL}
         <span class="row">${L("Name :","الاسم :")}<b>${L(m.name[0],m.name[1])}</b></span>
         <span class="row">${L("Age :","العمر :")}<b>${m.age}</b></span>

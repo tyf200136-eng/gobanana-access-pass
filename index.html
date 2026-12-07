@@ -167,10 +167,10 @@ img{display:block;max-width:100%}
 .sheet{position:absolute;inset:0;background:var(--f1);border-radius:6px;box-shadow:0 10px 30px var(--shadow)}
 /* model pass card: cream ID card with photo, dashed divider and typewriter fields (same colours in light and dark) */
 .card{position:absolute;inset:0;--paper:#EFECE6;--panel:#E4E0D7;color:#0B0B0B;background:var(--paper);border-radius:clamp(16px,2vw,26px);box-shadow:0 14px 40px var(--shadow),inset 0 0 0 1px rgba(11,11,11,.06);padding:clamp(12px,1.6vw,20px);transform-origin:50% 0;will-change:transform,opacity;backface-visibility:hidden}
-.card .in{position:relative;height:100%;background:var(--panel);border-radius:clamp(10px,1.2vw,16px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,2.4vw,30px);padding:clamp(12px,1.6vw,20px)}
-.card .ph{position:relative;overflow:hidden;background:#F4F4F4;border-radius:2px}
+.card .in{position:relative;height:100%;background:var(--panel);border-radius:clamp(10px,1.2vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,30px);padding:clamp(12px,1.6vw,20px)}
+.card .ph{position:relative;overflow:hidden;background:#F4F4F4;border-radius:2px;height:100%;aspect-ratio:4/5;max-width:46vw}
 .card .ph svg{width:100%;height:100%;display:block}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 15%);display:block}
 .card .info{position:relative;border-inline-start:2px dashed rgba(11,11,11,.55);padding-inline-start:clamp(16px,2.4vw,30px);display:flex;flex-direction:column;gap:clamp(10px,2.2vh,22px)}
 .card .ttl{font:700 clamp(24px,3.2vw,46px)/1 "Courier Prime",monospace;letter-spacing:.06em}
 :root[lang=ar] .card .ttl{letter-spacing:.02em}
@@ -242,6 +242,7 @@ img{display:block;max-width:100%}
   .tab{padding:0 14px;font-size:12px;height:44px;--flare:26px}
   .pin{width:110px;height:70px}
   .card .in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .card .ph{justify-self:center;max-width:100%}
   .card .info{border-inline-start:0;border-top:2px dashed rgba(11,11,11,.55);padding:12px 0 0;gap:8px}
   .card .seal{width:44px}
   .card .bio{font-size:12.5px;line-height:1.5;-webkit-line-clamp:3}
