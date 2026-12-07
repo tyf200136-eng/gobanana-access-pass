@@ -224,6 +224,10 @@ img{display:block;max-width:100%}
 .foot .stamp{position:relative;margin-top:30px}
 .foot .row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim)}
 .tog{height:40px;width:auto}
+.social{display:flex;gap:10px}
+.social a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.social a:hover,.social a:focus-visible{background:var(--y);border-color:var(--y);color:var(--k);transform:translateY(-2px)}
+.social svg{width:21px;height:21px}
 
 
 /* Arabic: section titles + mono labels */
@@ -355,7 +359,7 @@ img{display:block;max-width:100%}
   <div class="row mono">
     <span class="logo" style="font-size:22px;text-transform:none;letter-spacing:-.04em;color:var(--ink)">GoBanana<s style="height:24px"></s></span>
     <span style="display:flex;align-items:center;gap:12px"><span data-t="member">A member of</span><img class="tog" src="tog.png" alt="Turki Omar Group"></span>
-    <span data-t="note">Preview · placeholder photos, copy and packages</span>
+    <nav class="social" aria-label="Social"></nav>
   </div>
 </footer>
 <div class="case" id="case" hidden role="dialog" aria-modal="true" aria-label="Project">
@@ -368,6 +372,7 @@ img{display:block;max-width:100%}
 </div>
 
 <script type="module" src="/src/page.js"></script>
+<script type="module" src="/src/social.js"></script>
 <script type="module" src="/src/hero.js"></script>
 <script type="module" src="/src/works.js"></script>
 </body>
