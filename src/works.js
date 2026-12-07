@@ -1,4 +1,4 @@
-// GoBanana — Selected work section (ring on desktop, arc on phone)
+// GoBanana Selected work section (ring on desktop, arc on phone)
 // Self-contained: needs only the markup in index.html. Edit PROJ below to change the projects.
 import './works.css';
 
@@ -15,7 +15,7 @@ const TXT={
  title:[`Selected<br>w<span class="o">o${RING_EN}</span>rk.`,`أعمال<br><span class="o">مختارة${RING}</span>.`],
  nav:["Work","أعمالنا"],
  hint:["Scroll or drag to spin","انزل أو اسحب عشان تلف"],
- note:["Placeholder projects — real work coming soon","مشاريع مؤقتة — الأعمال الحقيقية قريبًا"]
+ note:["Placeholder projects real work coming soon","مشاريع مؤقتة الأعمال الحقيقية قريبًا"]
 };
 function renderTexts(){
   $("#wtitle").innerHTML=L(...TXT.title);
@@ -84,7 +84,7 @@ addEventListener("pointerup",()=>{if(!wdrag)return;wdrag=null;wstage.classList.r
 const cs=$("#case"),cmedia=$("#cmedia"),cinfo=$("#cinfo");let ccur=0,cfrom=null;
 function fillCase(i){ccur=(i+PROJ.length)%PROJ.length;const p=PROJ[ccur];
   cmedia.innerHTML=cover(p,true);
-  cinfo.innerHTML=`<span class="mono" style="color:rgba(244,244,244,.5)">${String(ccur+1).padStart(2,"0")} / ${String(PROJ.length).padStart(2,"0")}</span><h3>${L(p.t[0],p.t[1])}</h3><p>${p.d?L(p.d[0],p.d[1]):L("Placeholder project — the real story, photos and results go here.","مشروع مؤقت — هنا تنحط القصة الحقيقية والصور والنتائج.")}</p><dl><dt>${L("Client","العميل")}</dt><dd>${p.c}</dd><dt>${L("Service","الخدمة")}</dt><dd>${L(p.s[0],p.s[1])}</dd><dt>${L("Year","السنة")}</dt><dd>2026</dd></dl><a class="cta" href="#contact" id="ccta">${L("Start a similar project →","ابدأ مشروع مشابه ←")}</a>`;
+  cinfo.innerHTML=`<span class="mono" style="color:rgba(244,244,244,.5)">${String(ccur+1).padStart(2,"0")} / ${String(PROJ.length).padStart(2,"0")}</span><h3>${L(p.t[0],p.t[1])}</h3><p>${p.d?L(p.d[0],p.d[1]):L("Placeholder project the real story, photos and results go here.","مشروع مؤقت هنا تنحط القصة الحقيقية والصور والنتائج.")}</p><dl><dt>${L("Client","العميل")}</dt><dd>${p.c}</dd><dt>${L("Service","الخدمة")}</dt><dd>${L(p.s[0],p.s[1])}</dd><dt>${L("Year","السنة")}</dt><dd>2026</dd></dl><a class="cta" href="#contact" id="ccta">${L("Start a similar project →","ابدأ مشروع مشابه ←")}</a>`;
   $("#ccta").onclick=()=>closeCase(true);}
 function flip(from,reverse){
   const to=cmedia.getBoundingClientRect(),f=from.getBoundingClientRect();

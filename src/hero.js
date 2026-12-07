@@ -59,9 +59,9 @@ function drawFront() {
   g.fillStyle = 'rgba(244,244,244,.55)'; g.font = '700 22px "Courier Prime", monospace'; g.textAlign = 'left';
   g.fillText('N° 0001', 56, 150); g.textAlign = 'right'; g.fillText('2026', TW - 56, 150); g.textAlign = 'left';
   g.fillStyle = '#F4F4F4'; g.font = '800 112px "Plus Jakarta Sans", sans-serif';
-  const w = g.measureText('GoBanana').width, x = (TW - w) / 2 - 16, y = 520;
+  const w = g.measureText('GoBanana').width, x = (TW - w - 40) / 2, y = 520;
   g.fillText('GoBanana', x, y);
-  g.fillStyle = '#FFD600'; slash(g, x + w - 26, y - 98, 116, 26);
+  g.fillStyle = '#FFD600'; slash(g, x + w + 2, y - 84, 88, 22);
   g.fillStyle = 'rgba(244,244,244,.85)'; g.font = '600 22px Inter, sans-serif'; spaced(g, 'CREATIVE AGENCY', TW / 2, 568, 10);
   g.fillStyle = 'rgba(244,244,244,.18)'; g.fillRect(56, 640, 340, 2);
   g.fillStyle = '#F4F4F4'; g.font = '700 80px "Courier Prime", monospace'; g.fillText('ACCESS', 52, 760); g.fillText('PASS', 52, 840);
@@ -95,7 +95,7 @@ paintAll(); document.fonts && document.fonts.ready.then(paintAll);
 /* ---------------- materials ---------------- */
 const steel = new THREE.MeshStandardMaterial({ color: 0xcfd3da, metalness: 1, roughness: 0.2 });
 const yellow = new THREE.MeshPhysicalMaterial({ color: 0xffd600, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 });
-const discMat = new THREE.MeshPhysicalMaterial({ color: 0x141414, metalness: 0.7, roughness: 0.12, iridescence: 1, iridescenceIOR: 1.8, iridescenceThicknessRange: [180, 820], clearcoat: 1 });
+
 
 /* ---------------- badge ---------------- */
 const BW = 1.4, BH = 2.0, GAP = 0.1, LB = BH + GAP;
@@ -136,13 +136,54 @@ function makeBanana() {
   const tip = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), brown); tip.position.copy(pts[4]); g.add(tip);
   g.add(loop()); return g;
 }
+
+const CD_LOOK = {
+  light: { g1: '#cfcfcf', g2: '#dedede', hub: 'rgba(255,255,255,.35)', ring: 'rgba(11,11,11,.18)', band: '#bdbdbd', print: '#0B0B0B', blend: 'multiply' },
+  dark: { g1: '#0e0e0e', g2: '#161616', hub: 'rgba(210,210,210,.16)', ring: 'rgba(244,244,244,.35)', band: '#151515', print: '#F4F4F4', blend: 'screen' }
+};
+const cdC = Object.assign(document.createElement('canvas'), { width: 1024, height: 1024 });
+const cdT = mk(cdC);
+function drawCD() {
+  const g = cdC.getContext('2d'), S = 1024, m = S / 2, L = CD_LOOK[root.dataset.mode === 'dark' ? 'dark' : 'light'];
+  const circ = (r) => { g.beginPath(); g.arc(m, m, r * m, 0, 6.2832); };
+  const ringAt = (r0, r1, col) => { g.beginPath(); g.arc(m, m, r1 * m, 0, 6.2832); g.arc(m, m, r0 * m, 0, 6.2832, true); g.fillStyle = col; g.fill(); };
+  g.clearRect(0, 0, S, S);
+  // grooves (repeating 1px / 2px rings)
+  g.fillStyle = L.g2; circ(1); g.fill();
+  g.strokeStyle = L.g1; g.lineWidth = 1.2; for (let r = 2; r < m; r += 2.4) { g.beginPath(); g.arc(m, m, r, 0, 6.2832); g.stroke(); }
+  // hub, band and outer rim
+  g.fillStyle = L.hub; circ(0.335); g.fill();
+  ringAt(0.34, 0.365, L.band);
+  const rim = g.createRadialGradient(m, m, 0.986 * m, m, m, m); rim.addColorStop(0, '#a5a5a5'); rim.addColorStop(1, '#6a6a6a');
+  ringAt(0.986, 1, rim);
+  // two thin rings on the hub
+  ringAt(0.21, 0.216, L.ring); ringAt(0.31, 0.315, L.ring);
+  // rainbow streaks
+  g.save(); g.globalCompositeOperation = L.blend;
+  const cg = g.createConicGradient((30 - 90) * Math.PI / 180, m, m), d = x => x / 360;
+  [[0, 'rgba(0,0,0,0)'], [d(22), 'rgba(255,90,120,.45)'], [d(27), 'rgba(255,214,0,.6)'], [d(32), 'rgba(90,220,170,.45)'], [d(37), 'rgba(90,150,255,.45)'], [d(48), 'rgba(0,0,0,0)'],
+   [d(180), 'rgba(0,0,0,0)'], [d(202), 'rgba(255,90,120,.3)'], [d(207), 'rgba(255,214,0,.45)'], [d(212), 'rgba(90,220,170,.3)'], [d(217), 'rgba(90,150,255,.3)'], [d(228), 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0)']]
+    .forEach(([o, c]) => cg.addColorStop(o, c));
+  ringAt(0.38, 0.97, cg); g.restore();
+  // print: GoBanana + slash, CREATIVE AGENCY
+  const fs = S / 26; g.fillStyle = L.print; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.font = `800 ${2.6 * fs}px "Plus Jakarta Sans", sans-serif`;
+  const word = 'GoBanana', w = g.measureText(word).width, sw = 0.16 * 2.6 * fs, sh = 0.88 * 2.6 * fs, by = S * 0.2 + 2.6 * fs * 0.85, x0 = m - (w + sw) / 2;
+  g.fillText(word, x0, by);
+  g.fillStyle = '#FFD600'; slash(g, x0 + w - 0.05 * 2.6 * fs, by - sh + 0.04 * 2.6 * fs, sh, sw);
+  g.fillStyle = L.print; g.globalAlpha = 0.8; g.font = `600 ${0.42 * fs}px Inter, sans-serif`; spaced(g, 'CREATIVE AGENCY', m, by + 0.25 * fs + 0.42 * fs, 0.55 * 0.42 * fs); g.globalAlpha = 1;
+  cdT.needsUpdate = true;
+}
+drawCD(); document.fonts && document.fonts.ready.then(drawCD);
+addEventListener('modechange', drawCD);
 function makeCD() {
-  const g = new THREE.Group(), R = 0.21;
-  const disc = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.03, -0.005), new THREE.Vector2(R, -0.005), new THREE.Vector2(R, 0.005), new THREE.Vector2(0.03, 0.005), new THREE.Vector2(0.03, -0.005)], 72), discMat);
-  disc.rotation.x = Math.PI / 2; disc.position.y = -R - 0.03; g.add(disc);
-  const hub = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.075, 48), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, roughness: 0.1, side: THREE.DoubleSide }));
-  hub.position.set(0, -R - 0.03, 0.0062); g.add(hub);
-  const lbl = new THREE.Mesh(new THREE.RingGeometry(0.115, 0.13, 48, 1, 0.4, 1.6), new THREE.MeshBasicMaterial({ color: 0xffd600, side: THREE.DoubleSide })); lbl.position.set(0, -R - 0.03, 0.0064); g.add(lbl);
+  const g = new THREE.Group(), R = 0.21, y = -R - 0.03;
+  const face = new THREE.MeshPhysicalMaterial({ map: cdT, emissiveMap: cdT, emissive: 0xffffff, emissiveIntensity: 0.12, metalness: 0.35, roughness: 0.5, clearcoat: 0.6, clearcoatRoughness: 0.1, side: THREE.DoubleSide });
+  face.color.setScalar(0.82); // keeps the light-mode disc grey like the big one instead of blowing out to white
+  const ring = new THREE.RingGeometry(R * 0.13, R, 72, 1), p = ring.attributes.position, uv = ring.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * R) + 0.5, p.getY(i) / (2 * R) + 0.5);
+  [0.0052, -0.0052].forEach(z => { const f = new THREE.Mesh(ring, face); f.position.set(0, y, z); g.add(f); });
+  const edge = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.01, 72, 1, true), steel); edge.rotation.x = Math.PI / 2; edge.position.y = y; g.add(edge);
   g.add(loop()); return g;
 }
 function makeSlash() {
@@ -157,8 +198,9 @@ const CH = [
   { mesh: makeBanana(), ox: 0.0, len: 0.3, rad: 0.09, hc: 0.3, fx: 0 },
   { mesh: makeSlash(), ox: 0.1, len: 0.14, rad: 0.07, hc: 0.28, fx: 1.2 }
 ];
-const linkGeo = new THREE.TorusGeometry(0.028, 0.007, 8, 20);
-CH.forEach(c => { scene.add(c.mesh); c.links = [0, 1, 2].map(() => { const m = new THREE.Mesh(linkGeo, steel); scene.add(m); return m; }); c.p = new THREE.Vector3(); c.q = new THREE.Vector3(); c.tw = 0; });
+// oval links; the count follows each chain's length so every link passes through the next one (no gaps)
+const LINK = 0.05, linkGeo = new THREE.TorusGeometry(0.02, 0.006, 8, 20); linkGeo.scale(1, 1.75, 1);
+CH.forEach(c => { scene.add(c.mesh); const n = Math.max(3, Math.round(c.len / LINK)); c.links = Array.from({ length: n }, () => { const m = new THREE.Mesh(linkGeo, steel); scene.add(m); return m; }); c.p = new THREE.Vector3(); c.q = new THREE.Vector3(); c.tw = 0; });
 
 /* ---------------- verlet physics ---------------- */
 const N = 18, P = [], Q = [], W = [];
@@ -224,7 +266,7 @@ function layout() {
 }
 layout();
 addEventListener('resize', layout);
-addEventListener('langchange', () => { layout(); });
+addEventListener('langchange', () => { inited = false; yaw = yawTarget = yawVel = 0; layout(); });
 addEventListener('modechange', e => { lightsFor(e.detail); drawDots(); });
 lightsFor(root.dataset.mode);
 if (reduce) for (let i = 0; i < 1500; i++) step(1 / 120);
@@ -290,7 +332,8 @@ function frame(t) {
     c.tw += ((c.p.x - c.q.x) * 60 - c.tw) * Math.min(1, dt * 4);
     c.mesh.position.copy(c.p); c.mesh.quaternion.setFromUnitVectors(Y, dir);
     c.mesh.rotateY(c.tw * 0.6);
-    c.links.forEach((m, i) => { m.position.lerpVectors(a, c.p, (i + 0.5) / 3); m.quaternion.setFromUnitVectors(Y, dir); if (i % 2) m.rotateY(Math.PI / 2); });
+    const n = c.links.length;
+    c.links.forEach((m, i) => { m.position.lerpVectors(a, c.p, (i + 0.5) / n); m.quaternion.setFromUnitVectors(Y, dir); if (i % 2) m.rotateY(Math.PI / 2); });
   });
   renderer.render(scene, cam);
 }

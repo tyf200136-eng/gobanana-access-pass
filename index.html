@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GoBanana — Access Pass</title>
+<title>GoBanana Access Pass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&family=Inter:wght@400;500;600&family=Courier+Prime:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: light, artistic, professional — a studio's press kit on good paper.
+VOICE: light, artistic, professional a studio's press kit on good paper.
 IDEA: the visitor is handed an access pass; every section is an object from the studio desk (folders, polaroids on a disc, flip cards).
 PICTURE: a 3D lanyard badge with banana, CD and slash charms, swinging over a halftone field of banana leaves.
 COLOUR and TYPE: Cloud White paper by default, Banana Black at night, Banana Yellow only for marks. Heavy grotesk caps, hand-drawn yellow rings, typewriter mono, Plex Arabic.
@@ -36,7 +36,7 @@ img{display:block;max-width:100%}
 .o svg path.sl{stroke-width:6;stroke-dasharray:120;stroke-dashoffset:120;transition-delay:.9s}
 .drawn .o svg path{stroke-dashoffset:0}
 
-.cta{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:var(--y);color:var(--k);font:800 14px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.02em;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cta{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;white-space:nowrap;flex-shrink:0;border-radius:999px;background:var(--y);color:var(--k);font:800 14px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.02em;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .cta:hover{transform:scale(1.05)}
 .ghost{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:border-color .2s}
 .ghost:hover{border-color:var(--ink)}
@@ -44,21 +44,24 @@ img{display:block;max-width:100%}
 .pill:hover{border-color:var(--ink)}
 
 /* header */
-.top{position:absolute;z-index:20;top:24px;inset-inline:40px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top{position:absolute;z-index:20;top:24px;inset-inline:40px;display:flex;justify-content:space-between;align-items:center;gap:16px;--tx:40px}
+.top::before{content:"";position:absolute;z-index:-1;top:-24px;bottom:-34px;inset-inline:calc(-1 * var(--tx));background:linear-gradient(var(--bg) 62%,transparent);pointer-events:none;transition:background .5s}
 .logo{direction:ltr;display:inline-flex;align-items:baseline;font:800 24px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em}
 .logo s{display:inline-block;width:6px;height:26px;background:var(--y);transform:skewX(-23deg);margin-left:-3px;translate:0 5px}
-.top nav{display:flex;gap:26px;font-size:14px;margin-inline-end:14px}.top nav a{opacity:.7}.top nav a:hover{opacity:1}
+.top nav{display:flex;gap:26px;font-size:14px;margin-inline-end:14px;white-space:nowrap}.top nav a{opacity:.7}.top nav a:hover{opacity:1}
 .tools{display:flex;gap:8px;align-items:center}
+@media (max-width:1180px){.top nav{gap:16px;font-size:13px;margin-inline-end:4px}}
+@media (max-width:980px){.top nav{display:none}}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:660px;overflow:clip}
 #halftone{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);transition:opacity .6s}
 #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.hcopy{position:absolute;z-index:5;inset-inline-start:56px;bottom:56px;width:min(50vw,820px);display:grid;gap:20px;pointer-events:none}
+.hcopy{position:absolute;z-index:5;inset-inline-start:56px;bottom:56px;width:min(54vw,880px);display:grid;gap:20px;pointer-events:none}
 .hcopy>*{pointer-events:auto}
 .hcopy .kick{display:grid;gap:2px;color:var(--dim)}
 .hcopy .kick .ar{font:500 19px/1.3 "IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
-.hcopy h1{font-size:clamp(52px,7.1vw,124px)}
+.hcopy h1{font-size:clamp(52px,7.1vw,124px);word-spacing:.09em}
 :root[dir=rtl] .hcopy h1{text-align:right}
 .hcopy .lead{max-width:440px;color:var(--dim);font-size:17px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -73,7 +76,7 @@ img{display:block;max-width:100%}
 .ready .reveal:nth-child(2){transition-delay:.1s}.ready .reveal:nth-child(3){transition-delay:.2s}.ready .reveal:nth-child(4){transition-delay:.3s}.ready .reveal:nth-child(5){transition-delay:.4s}
 
 /* ticker */
-.ticker{border-block:1px solid var(--line);overflow:hidden;padding:20px 0}
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;direction:ltr}
 .track{display:flex;width:max-content;direction:ltr;will-change:transform}
 .track span{font:800 clamp(30px,4.4vw,58px)/1 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;display:inline-flex;align-items:center}
 .track span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px var(--ink);opacity:.55}
@@ -87,34 +90,40 @@ img{display:block;max-width:100%}
 
 /* folders */
 .folders{position:relative;max-width:1240px;margin:0 auto;padding-top:56px}
-.folder{position:absolute;left:0;right:0;height:var(--fh,470px);background:var(--fc);border-radius:22px;box-shadow:0 -6px 24px var(--shadow);transition:top .7s cubic-bezier(.7,0,.2,1),transform .3s;cursor:pointer}
+.folder{position:absolute;left:0;right:0;height:var(--fh,470px);border-radius:22px;box-shadow:0 -6px 24px var(--shadow);transition:top .7s cubic-bezier(.7,0,.2,1),transform .3s;cursor:pointer}
 .folder.front{cursor:default;box-shadow:0 -10px 40px var(--shadow)}
+.folder::before{content:"";position:absolute;inset:0;z-index:0;background:var(--fc);border-radius:inherit}
 .folder:not(.front):hover{transform:translateY(-10px)}
-.tab{position:absolute;bottom:calc(100% - 1px);height:52px;padding:0 34px 0 28px;display:flex;align-items:center;background:var(--fc);border-radius:16px 26px 0 0;font:700 14px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-:root[lang=ar] .tab{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
-.tab::after{content:"";position:absolute;bottom:0;inset-inline-end:-24px;width:26px;height:30px;background:var(--fc);clip-path:polygon(0 0,0 100%,100% 100%);border-radius:0 0 0 0}
+.tab{position:absolute;bottom:calc(100% - 1px);height:52px;padding:0 24px;display:flex;align-items:center;background:var(--fc);font:700 14px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;--flare:38px}
+/* smooth S-curve on both sides of the tab, like a real file folder */
+.tab::before,.tab::after{content:"";position:absolute;bottom:0;width:var(--flare);height:100%;background:var(--fc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 52' preserveAspectRatio='none'%3E%3Cpath d='M38 0C20 0 18 52 0 52H38Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 52' preserveAspectRatio='none'%3E%3Cpath d='M38 0C20 0 18 52 0 52H38Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.tab::before{left:calc(1px - var(--flare))}
+.tab::after{right:calc(1px - var(--flare));-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 52' preserveAspectRatio='none'%3E%3Cpath d='M0 0C18 0 20 52 38 52H0Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 52' preserveAspectRatio='none'%3E%3Cpath d='M0 0C18 0 20 52 38 52H0Z'/%3E%3C/svg%3E")}:root[lang=ar] .tab{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
 .tab b{font-family:"Courier Prime",monospace;font-weight:400;opacity:.5;margin-inline-end:12px}
 .pin{position:absolute;bottom:calc(100% - 40px);width:124px;height:84px;transform:rotate(var(--r,-4deg));box-shadow:0 6px 14px var(--shadow);z-index:-1;overflow:hidden;border-radius:4px}
 .pin img{width:100%;height:100%;object-fit:cover}
-.pin::after{content:"";position:absolute;top:8px;right:12px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7b0,var(--y) 55%,#b99a00);box-shadow:0 2px 4px rgba(0,0,0,.35)}
-.fin{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding:clamp(28px,4vw,56px);opacity:0;transition:opacity .4s}
+.pin{overflow:visible;background:var(--card);padding:4px}
+.pin img{border-radius:2px}
+.pin::after{content:"";position:absolute;top:-16px;right:14px;width:18px;height:48px;transform:rotate(8deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -18 32 82'%3E%3Cpath d='M6 46V8a6 6 0 0 0-12 0v44a10 10 0 0 0 20 0V2a14 14 0 0 0-28 0v40' fill='none' stroke='%23cfd3da' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}.fin{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding:clamp(28px,4vw,56px);opacity:0;transition:opacity .4s}
 .front .fin{opacity:1;transition-delay:.35s}
 .fin h3{font-size:clamp(40px,5vw,84px)}
-:root[lang=ar] .fin h3{font-family:"IBM Plex Sans Arabic",sans-serif;text-transform:none;letter-spacing:-.01em;line-height:1.1}
+:root[lang=ar] .fin h3{font-family:"IBM Plex Sans Arabic",sans-serif;text-transform:none;letter-spacing:-.01em;line-height:1.1;direction:rtl}
 .fin p{color:var(--dim);max-width:440px;margin-top:16px}
 .fin ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .fin li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
 .fin .ph{position:relative;border-radius:14px;overflow:hidden;align-self:stretch}
 .fin .ph img{width:100%;height:100%;object-fit:cover}
+.fin .ph.deco{overflow:visible;border-radius:0}
+.fin .ph.deco>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;direction:ltr}
 .fin .num{position:absolute;bottom:clamp(20px,3vw,40px);inset-inline-start:clamp(28px,4vw,56px);font:300 clamp(60px,8vw,130px)/1 "Plus Jakarta Sans",sans-serif;color:var(--ink);opacity:.08;direction:ltr}
 .stamp{position:absolute;width:132px;height:132px;display:grid;place-items:center;border-radius:50%;background:var(--y);color:var(--k);z-index:3;transition:transform .3s}
 .stamp:hover{transform:scale(1.06)}
-.stamp svg{position:absolute;inset:0;animation:rot 14s linear infinite}
+.stamp svg{position:absolute;inset:0;animation:rot 14s linear infinite;direction:ltr}
 .stamp svg text{font:700 11.5px "Courier Prime",monospace;letter-spacing:2.6px;fill:var(--k);text-transform:uppercase}
 .stamp i{width:12px;height:42px;background:var(--k);transform:skewX(-23deg)}
 @keyframes rot{to{transform:rotate(360deg)}}
 .fin .stamp{left:-56px;bottom:30px}
-:root[dir=rtl] .fin .stamp{left:auto;right:-56px}
+:root[dir=rtl] .fin .stamp{left:-6px}
 
 /* process: disc + polaroids */
 .process{height:460vh;position:relative}
@@ -156,18 +165,26 @@ img{display:block;max-width:100%}
 .models .head{position:static;margin:0;width:min(1100px,90vw)}
 .deck{position:relative;width:min(1100px,90vw);height:min(520px,56svh);perspective:1800px}
 .sheet{position:absolute;inset:0;background:var(--f1);border-radius:6px;box-shadow:0 10px 30px var(--shadow)}
-.card{position:absolute;inset:0;background:var(--f2);border-radius:6px;box-shadow:0 14px 40px var(--shadow);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);padding:clamp(20px,3vw,40px);transform-origin:50% 0;will-change:transform,opacity;backface-visibility:hidden}
-.card h3{font:700 clamp(20px,2vw,28px)/1.1 "Plus Jakarta Sans",sans-serif;text-transform:uppercase}
-:root[lang=ar] .card h3{font-family:"IBM Plex Sans Arabic",sans-serif;text-transform:none}
-.card p{color:var(--dim);margin-top:12px;max-width:340px;font-size:15px}
-.card .meta{display:grid;gap:6px;margin-top:20px}
-.card .meta span{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:6px;max-width:320px}
-.card .ph{position:relative;border-radius:4px;overflow:hidden;background:var(--bg2)}
+/* model pass card: cream ID card with photo, dashed divider and typewriter fields (same colours in light and dark) */
+.card{position:absolute;inset:0;--paper:#EFECE6;--panel:#E4E0D7;color:#0B0B0B;background:var(--paper);border-radius:clamp(16px,2vw,26px);box-shadow:0 14px 40px var(--shadow),inset 0 0 0 1px rgba(11,11,11,.06);padding:clamp(12px,1.6vw,20px);transform-origin:50% 0;will-change:transform,opacity;backface-visibility:hidden}
+.card .in{position:relative;height:100%;background:var(--panel);border-radius:clamp(10px,1.2vw,16px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,2.4vw,30px);padding:clamp(12px,1.6vw,20px)}
+.card .ph{position:relative;overflow:hidden;background:#F4F4F4;border-radius:2px}
 .card .ph svg{width:100%;height:100%;display:block}
-.card .stamp{left:-40px;bottom:-30px;width:118px;height:118px}
-:root[dir=rtl] .card .stamp{left:auto;right:-40px}
-.card .num{position:absolute;bottom:14px;inset-inline-end:28px;font:300 clamp(70px,10vw,150px)/1 "Plus Jakarta Sans",sans-serif;opacity:.1;direction:ltr;pointer-events:none}
-.card .tape{position:absolute;top:-16px;inset-inline-end:22%;padding:6px 16px 3px;background:var(--y);color:var(--k);font:700 24px/1 Caveat,cursive;transform:rotate(4deg);direction:ltr}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .info{position:relative;border-inline-start:2px dashed rgba(11,11,11,.55);padding-inline-start:clamp(16px,2.4vw,30px);display:flex;flex-direction:column;gap:clamp(10px,2.2vh,22px)}
+.card .ttl{font:700 clamp(24px,3.2vw,46px)/1 "Courier Prime",monospace;letter-spacing:.06em}
+:root[lang=ar] .card .ttl{letter-spacing:.02em}
+.card .row{display:flex;align-items:baseline;gap:12px;font:700 clamp(16px,1.7vw,24px)/1.2 "Courier Prime",monospace}
+:root[lang=ar] .card .row{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500}
+/* Caveat has no Arabic letters, so Arabic values use the site's Arabic font (bold) instead of a random fallback */
+:root[lang=ar] .card .row b{font:700 clamp(22px,2.2vw,30px)/1.2 "IBM Plex Sans Arabic",sans-serif}
+.card .row b{font:700 clamp(22px,2.4vw,34px)/1 Caveat,cursive;flex:1;border-bottom:1px dashed rgba(11,11,11,.3);padding-bottom:4px}
+.card .bio{font-size:clamp(13px,1.05vw,15px);line-height:1.6;color:rgba(11,11,11,.72);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.card .seal{position:absolute;top:0;inset-inline-end:0;width:clamp(54px,6vw,80px);height:auto}
+.card .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 13px/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase}
+.card .go a:hover{color:#8a7400}
+.card .go span{opacity:.6;direction:ltr}
+.card .tape{position:absolute;z-index:2;top:-16px;inset-inline-end:22%;padding:6px 16px 3px;background:var(--y);color:var(--k);font:700 24px/1 Caveat,cursive;transform:rotate(4deg);direction:ltr}
 
 /* space */
 .space .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto}
@@ -176,20 +193,30 @@ img{display:block;max-width:100%}
 .chips span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
 .print-frame{position:relative;background:var(--card);padding:14px;box-shadow:0 20px 50px var(--shadow);transform:rotate(2deg)}
 .print-frame svg{width:100%;height:auto;display:block;background:var(--bg2)}
+.print-frame img{width:100%;height:auto;aspect-ratio:520/340;object-fit:cover;display:block;background:var(--bg2)}
 .print-frame .tape{position:absolute;top:-14px;left:40%;width:110px;height:30px;background:rgba(255,214,0,.85);transform:rotate(-4deg)}
 
 /* packages */
-.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);max-width:1240px;margin:0 auto}
-.pk{position:relative;background:var(--card);border-radius:18px;padding:30px;display:grid;gap:18px;align-content:start;box-shadow:0 10px 30px var(--shadow);transition:transform .35s}
-.pk:hover{transform:translateY(-8px) rotate(-.6deg)}
-.pk.hot{background:var(--inv);color:var(--invink);--dim:color-mix(in srgb,var(--invink) 60%,transparent);--line:color-mix(in srgb,var(--invink) 18%,transparent)}
-.pk h3{font:800 clamp(26px,2.4vw,36px)/1 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:-.03em}
-:root[lang=ar] .pk h3{font-family:"IBM Plex Sans Arabic",sans-serif;text-transform:none}
-.pk .price{font-family:"Courier Prime",monospace;font-size:22px}
-.pk ul{list-style:none;display:grid;gap:8px;color:var(--dim)}
-.pk li::before{content:"/ ";color:var(--y);font-weight:800}
-.pk .perf{height:0;border-top:2px dashed var(--line);margin:4px -30px}
-.pk .cta,.pk .ghost{justify-self:start}
+/* packages: offers as CD cases (dark cover with a disc, big figure, details underneath) */
+.packs{display:flex;align-items:flex-end;justify-content:center;gap:clamp(24px,4vw,64px);flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.pack{flex:0 1 460px;display:grid;gap:14px;align-content:end}
+.pack .cover{position:relative;color:#F4F4F4;--dim:rgba(244,244,244,.55);aspect-ratio:var(--ar,1);background:#151515;border:1.5px solid rgba(244,244,244,.35);border-radius:4px;padding:22px 22px 22px 34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .4s;container-type:inline-size;direction:ltr}
+.pack .cover::before{content:"";position:absolute;inset-block:0;left:0;width:14px;border-right:1.5px solid rgba(244,244,244,.3)}
+.pack:hover .cover{transform:translateY(-8px) rotate(-1.5deg)}
+.pack .cover .big{font-size:min(30cqw,150px);position:relative;z-index:1;letter-spacing:-.05em}
+.pack .cover .mono{position:relative;z-index:1;color:var(--dim)}
+/* the disc on the cover is always the dark one, in light and dark mode */
+.pack .cover .cd{width:70%;aspect-ratio:1;right:-26%;top:12%;--fs:8px;opacity:.9;--g1:#0e0e0e;--g2:#161616;--hub:rgba(210,210,210,.16);--ring:rgba(244,244,244,.35);--band:#151515;--pr:#F4F4F4;--blend:screen;filter:none}
+.pack:nth-child(1) .cover{width:80%;--ar:.95}
+.pack h3{font:800 clamp(22px,2vw,30px)/1.1 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+:root[lang=ar] .pack h3{font-family:"IBM Plex Sans Arabic",sans-serif;text-transform:none;letter-spacing:0}
+.pack ul{list-style:none;display:grid;gap:6px;color:var(--dim);line-height:1.5}
+.pack li::before{content:"/ ";color:var(--y);font-weight:800}
+.pack li b{color:var(--ink);font-weight:600}
+.pack .price{font-family:"Courier Prime",monospace;justify-self:start}
+.pack .price:hover{color:var(--y)}
+:root[lang=ar] .pack .price{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;letter-spacing:0}
+.pack .hot{position:absolute;top:14px;right:14px;z-index:2;padding:5px 10px;background:var(--y);color:var(--k);font:700 11px/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase}
 
 /* footer */
 .foot{padding:clamp(90px,11vw,160px) max(5vw,20px) 40px;position:relative}
@@ -203,10 +230,8 @@ img{display:block;max-width:100%}
 :root[lang=ar] h2.sec{direction:rtl;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;line-height:1.18;text-transform:none;font-size:clamp(40px,5.4vw,92px)!important}
 :root[lang=ar] h2.sec .o svg{left:-12%;top:-6%;width:124%;height:118%}
 :root[lang=ar] .mono{font-family:"Courier Prime","IBM Plex Sans Arabic",monospace;letter-spacing:0}
-:root[dir=rtl] .tab{border-radius:26px 16px 0 0}
-:root[dir=rtl] .tab::after{clip-path:polygon(100% 0,0 100%,100% 100%)}
 @media (max-width:860px){
-  .top{inset-inline:18px;top:16px}.top nav,.top .cta{display:none}
+  .top{inset-inline:18px;top:16px;--tx:18px}.top::before{top:-16px}.top nav,.top .cta{display:none}
   .hcopy{inset-inline:20px;width:auto;bottom:36px;gap:14px}
   .hcopy h1{font-size:clamp(44px,13vw,76px)}
   .hcopy .lead{font-size:15px}
@@ -214,14 +239,17 @@ img{display:block;max-width:100%}
   .group img{height:24px}
   .fin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:18px}
   .fin .stamp{display:none}
-  .tab{padding:0 20px;font-size:12px;height:44px}
+  .tab{padding:0 14px;font-size:12px;height:44px;--flare:26px}
   .pin{width:110px;height:70px}
-  .card{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .card .meta{display:none}.card .stamp{display:none}
+  .card .in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .card .info{border-inline-start:0;border-top:2px dashed rgba(11,11,11,.55);padding:12px 0 0;gap:8px}
+  .card .seal{width:44px}
+  .card .bio{font-size:12.5px;line-height:1.5;-webkit-line-clamp:3}
+  .card .row{font-size:14px}.card .row b{font-size:20px}
   .deck{height:min(600px,62svh)}.models .head h2{font-size:44px}
   .steps{display:none}
   .space .grid{grid-template-columns:1fr}
-  .packs{grid-template-columns:1fr}
+    .pack:nth-child(1) .cover{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}}
 </style>
@@ -235,7 +263,7 @@ img{display:block;max-width:100%}
 <!-- HERO -->
 <section class="hero" id="top">
   <canvas id="halftone" aria-hidden="true"></canvas>
-  <canvas id="gl" aria-label="GoBanana access pass — drag to swing, tap to flip"></canvas>
+  <canvas id="gl" aria-label="GoBanana access pass drag to swing, tap to flip"></canvas>
   <div class="top">
     <a class="logo" href="#top" aria-label="GoBanana">GoBanana<s></s></a>
     <div class="tools">
@@ -248,7 +276,7 @@ img{display:block;max-width:100%}
   <div class="hcopy">
     <div class="kick reveal"><span class="mono">GoBanana® · Creative advertising agency</span><span class="ar">وكالة إعلانية وإبداعية</span></div>
     <h1 class="big reveal">Ideas that<br>m<span class="o">o<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C22 6 6 30 9 55c3 24 25 38 47 36 26-2 39-24 35-48C87 18 64 4 40 9"/><path class="sl" d="M66 -4L34 104"/></svg></span>ve people.</h1>
-    <p class="lead reveal" data-t="lead">A creative agency for brands that refuse to be ordinary — strategy, design, content and production under one roof.</p>
+    <p class="lead reveal" data-t="lead">A creative agency for brands that refuse to be ordinary strategy, design, content and production under one roof.</p>
     <div class="btns reveal"><a class="cta" href="#contact">LET'S CREATE →</a><a class="ghost" href="#space" data-t="book">Book the space</a></div>
     <div class="group reveal"><span class="mono" data-t="member">A member of</span><img src="tog.png" alt="Turki Omar Group"></div>
   </div>
@@ -259,7 +287,7 @@ img{display:block;max-width:100%}
 
 <!-- SERVICES: folders -->
 <section class="band" id="services">
-  <div class="head"><h2 class="big sec" data-h="services">Services that<br>m<span class="o">o<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C22 6 6 30 9 55c3 24 25 38 47 36 26-2 39-24 35-48C87 18 64 4 40 9"/><path class="sl" d="M66 -4L34 104"/></svg></span>ve brands.</h2><span class="mono" data-t="sh">Pick a folder — everything a brand needs, filed in one place.</span></div>
+  <div class="head"><h2 class="big sec" data-h="services">Services that<br>m<span class="o">o<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C22 6 6 30 9 55c3 24 25 38 47 36 26-2 39-24 35-48C87 18 64 4 40 9"/><path class="sl" d="M66 -4L34 104"/></svg></span>ve brands.</h2><span class="mono" data-t="sh">Pick a folder everything a brand needs, filed in one place.</span></div>
   <div class="folders" id="folders"></div>
 </section>
 <!-- SELECTED WORK: ring / arc -->
@@ -277,7 +305,7 @@ img{display:block;max-width:100%}
 <!-- PROCESS: disc + polaroids -->
 <section class="process" id="process">
   <div class="stage" id="pstage">
-    <div class="head"><h2 class="big sec" data-h="process">How we<br>w<span class="o">o<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C22 6 6 30 9 55c3 24 25 38 47 36 26-2 39-24 35-48C87 18 64 4 40 9"/><path class="sl" d="M66 -4L34 104"/></svg></span>rk.</h2><span class="mono" data-t="ph">Four tracks from brief to launch — keep scrolling.</span></div>
+    <div class="head"><h2 class="big sec" data-h="process">How we<br>w<span class="o">o<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C22 6 6 30 9 55c3 24 25 38 47 36 26-2 39-24 35-48C87 18 64 4 40 9"/><path class="sl" d="M66 -4L34 104"/></svg></span>rk.</h2><span class="mono" data-t="ph">Four tracks from brief to launch keep scrolling.</span></div>
     <div class="cd" id="pcd"><div class="base"></div><div class="rot" id="prot"><div class="print"><b>GoBanana<s></s></b><small>Creative agency</small></div></div><div class="rain"></div></div>
     <div id="pols"></div>
     <div class="steps" id="steps"></div>
@@ -297,12 +325,12 @@ img{display:block;max-width:100%}
   <div class="grid">
     <div>
       <h2 class="big sec" data-h="space" style="font-size:clamp(48px,7vw,116px)">The<br>space.</h2>
-      <p data-t="sp">One studio, ready for product, fashion and content shoots. Book it by the hour or the day — with or without our crew.</p>
-      <div class="chips"><span data-t="c1">Cyclorama wall</span><span data-t="c2">Lighting kit</span><span data-t="c3">Makeup corner</span><span data-t="c4">3D tour soon</span></div>
+      <p data-t="sp">One studio, ready for product, fashion and content shoots. Book it by the hour or the day with or without our crew.</p>
+      <div class="chips"><span data-t="c1">Cyclorama wall</span><span data-t="c2">Lighting kit</span><span data-t="c4">3D tour soon</span></div>
       <div class="btns"><a class="cta" href="#contact" data-t="slot">Book a slot →</a><a class="ghost" href="#space" data-t="tour">Take the tour</a></div>
     </div>
     <div class="print-frame"><span class="tape"></span>
-      <svg viewBox="0 0 520 340" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <img src="img/studio.jpg" alt="GoBanana studio: cyclorama wall and lighting kit" width="1600" height="1045" loading="lazy">
         <path d="M30 40 H490 V230 Q490 300 420 300 H30"/><path d="M30 300 H490" stroke-dasharray="4 6" opacity=".5"/>
         <rect x="70" y="70" width="80" height="100" fill="url(#dots)" opacity=".5"/><path d="M110 170 V280 M82 280 L110 256 L138 280"/>
         <rect x="380" y="60" width="90" height="110" fill="url(#dots)" opacity=".5"/><path d="M425 170 V280 M397 280 L425 256 L453 280"/>
@@ -314,7 +342,7 @@ img{display:block;max-width:100%}
 
 <!-- PACKAGES -->
 <section class="band" id="packages" style="background:var(--bg2)">
-  <div class="head"><h2 class="big sec" data-h="packages">Pick your<br>package.</h2><span class="mono" data-t="pkh">Sample packages — final pricing to come.</span></div>
+  <div class="head"><h2 class="big sec" data-h="packages">Pick your<br>package.</h2><span class="mono" data-t="pkh">Studio offers · terms apply.</span></div>
   <div class="packs" id="packs"></div>
 </section>
 

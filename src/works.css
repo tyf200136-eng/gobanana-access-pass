@@ -1,4 +1,4 @@
-/* GoBanana — Selected work section (ring on desktop, arc on phone) */
+/* GoBanana Selected work section (ring on desktop, arc on phone) */
 /* selected work: ring (desktop) / arc (phone) */
 .works{height:340vh;position:relative;background:#0B0B0B;color:#F4F4F4;--ink:#F4F4F4;--dim:rgba(244,244,244,.55);--line:rgba(244,244,244,.14)}
 :root[data-mode=dark] .works{background:#151515;border-block:1px solid var(--line)}
